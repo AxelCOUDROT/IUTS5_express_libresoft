@@ -4,7 +4,7 @@ import { softwareRepository } from "./software.repository";
 class SoftwareController {
     public async list(req: Request, res: Response, next: NextFunction): Promise<void> {
         const softwares = await softwareRepository.find(8);
-        res.render('sofware/software_list', {softwares});
+        res.render('software/software_list', {softwares});
     }
 }
 

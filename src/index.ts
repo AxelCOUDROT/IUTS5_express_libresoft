@@ -10,7 +10,7 @@ const app = express();
 const port = process.env.port;
 
 app.use(session({
-    secret: process.env.session_secret as string,
+    secret: process.env.secret as string,
     saveUninitialized: false,
     resave: false
 }));

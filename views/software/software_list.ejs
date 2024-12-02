@@ -1,19 +1,41 @@
-<%- include("../partials/header", { title : 'Softwares' }) %>
-<% sofwares.forEach(software => { %>
-    <div class="row">
-        <div class="col mb-3">
-            <a href="<%= software.website %>">
-                <div class="card p-3">
-                    <div class="card-title d-flex justify-content-left align-items-center">
-                        <img class="colored display-6" src="images/software/<%= software.id %>.png" onerror="this.onerror=null; this.src='images/software/default.png'"></i>
-                        <h1><%= software.name %></h1>
-                        <p class="ps-5 pt-2 justify-content-center align-items-center">
+<%- include("../partials/header", { title : 'Libresoft' }) %>
+<div class="row row-cols-4 g-3 d-flex align-items-stretch">
+<% softwares.forEach(software => { %>
+        <div class="col d-flex mb-3 flex-grow-1 align-items-stretch">
+            <a href="<%= software.external_resources.website %>" class="text-decoration-none h-100 d-flex flex-grow-1 align-items-stretch flex-column">
+                <div class="card shadow-sm p-3 d-flex flex-column h-100 flex-grow-1 align-items-stretch">
+                    <div class="card-body text-center d-flex flex-column justify-content-left align-items-center h-100">
+                        <img class="colored display-6 img-fluid mb-3" src="images/software/<%= software.id %>.png" onerror="this.onerror=null; this.src='images/software/default.png'">
+                        <h1 class="card-title"><%= software.name %></h1>
+                        <p class="ps-3 pt-2 text-center">
                             <%- software.description %>
                         </p>
+                        <div>
+                            <% if (software.url !== undefined) { %>
+                            <a href="<%= software.url%>" class="btn btn-light border-primary">
+                                <img src="images/sites/cdl.png">
+                            </a>
+                            <% } %>
+                            <% if (software.external_resources.wikipedia !== undefined) { %>
+                            <a class="btn btn-light border-primary" href="<%= software.external_resources.wikipedia.url%>">
+                                <img src="images/sites/wikipedia.png">
+                            </a>
+                            <% } %>
+                            <% if (software.external_resources.sill !== undefined) { %>
+                            <a class="btn btn-light border-primary" href="<%= software.external_resources.sill.url%>">
+                                <img src="images/sites/sill.png">
+                            </a>
+                            <% } %>
+                            <% if (software.external_resources.framalibre !== undefined) { %>
+                            <a class="btn btn-light border-primary" href="<%= software.external_resources.framalibre.url%>">
+                                <img src="images/sites/framalibre.png">
+                            </a>
+                            <% } %>
+                        </div>
                     </div>
                 </div>
             </a>
         </div>
-    </div>
 <% }); %>
+    </div>
 <%- include("../partials/footer") %>
