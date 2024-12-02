@@ -31,13 +31,13 @@
                                 <img src="images/sites/framalibre.png">
                             </a>
                             <% } %>
+                            <% if (software.users.length > 0) {%>
+                            <div class="btn btn-primary">
+                                <img class="img-fluid" src="images/user.webp">
+                                <p class="btn btn-danger"><%= software.users.length %></p>
+                            </div>
+                            <%}%>
                         </div>
-                        <% if (software.users.length > 0) {%>
-                        <div class="btn btn-primary mt-1">
-                            <img src="images/user.webp">
-                            <p class="btn btn-danger"><%= software.users.length %></p>
-                        </div>
-                        <%}%>
                     </div>
                 </div>
             </a>
