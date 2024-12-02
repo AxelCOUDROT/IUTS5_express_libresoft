@@ -13,7 +13,8 @@ class SoftwareRepository {
                     name: 1, 
                     external_resources: 1, 
                     description: 1,
-                    url: 1
+                    url: 1,
+                    users: 1
                 }
             }
         ).limit(limit).toArray();

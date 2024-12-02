@@ -6,4 +6,5 @@ export interface Software {
     external_resources: Object;
     description: string;
     url: string;
+    users: Array;
 }
