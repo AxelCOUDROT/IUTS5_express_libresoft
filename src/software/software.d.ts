@@ -6,5 +6,19 @@ export interface Software {
     external_resources: Object;
     description: string;
     url: string;
-    users: Array;
+    users: SoftwareUser[];
+}
+
+enum Type {
+    'Administration',
+    'Association',
+    'Company',
+    'Person'
+}
+
+export interface SoftwareUser {
+    id: number;
+    name: string;
+    url: string;
+    type: Type;
 }

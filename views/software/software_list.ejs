@@ -41,10 +41,12 @@
                                 </a>
                                 <% } %>
                                 <% if (software.usersCount > 0) {%>
-                                <div class="btn btn-primary">
-                                    <img class="img-fluid" src="images/user.webp">
-                                    <p class="btn btn-danger"><%= software.usersCount %></p>
-                                </div>
+                                <a href="/users/<%- software.id %>">
+                                    <div class="btn btn-primary">
+                                        <img class="img-fluid" src="images/user.webp">
+                                        <p class="btn btn-danger"><%= software.usersCount %></p>
+                                    </div>
+                                </a>
                                 <%}%>
                             </div>
                         </div>

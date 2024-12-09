@@ -1,0 +1,23 @@
+<%- include("../partials/header", { title : `Utilisateurs de ${name}` }) %>
+<div class="container-fluid bg-primary d-flex flex-row justify-content-left">
+    <a class="text-light text-decoration-none fs-1 pe-2" href="/"><span aria-hidden="true">&larr;</span></a>
+    <h1 class="text-light">Utilisateurs de <%- name %></h1>          
+</div>
+<div class="container-fluid p-5 h-100">
+    <div class="row row-cols-4 g-3 d-flex align-items-stretch">
+    <% users.forEach(user => { %>
+        <div class="col d-flex mb-3 flex-grow-1 align-items-stretch">
+            <div class="card shadow-sm p-3 d-flex flex-column h-100 flex-grow-1 align-items-stretch">
+                <div class="card-body text-center d-flex justify-content-left flex-column align-items-center h-100">
+                    <a href="<%= user.url %>" class="text-decoration-none card-title">
+                        <h6 class="card-title text-primary"><%= user.name %></h6>
+                    </a>
+                    <span class="badge bg-danger">
+                        <%- user.type %>
+                    </span>
+                </div>
+            </div>
+        </div>
+    <% }); %>
+</div>
+<%- include("../partials/footer") %>

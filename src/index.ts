@@ -3,6 +3,7 @@ import 'dotenv/config';
 import { Request, Response, NextFunction } from "express";
 import session from 'express-session';
 import { softwareRouter } from './software/software.router';
+import { usersRouter } from './users/users.router';
 
 import 'dotenv/config';
 
@@ -19,6 +20,7 @@ app.set('view engine', 'ejs');
 app.use(express.static('public'));
 
 app.use('/', softwareRouter);;
+app.use('/users', usersRouter);;
 
 app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
     console.log(`ERREUR : ${err.message}`);
