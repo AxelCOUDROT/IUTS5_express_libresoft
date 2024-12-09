@@ -31,10 +31,10 @@
                                 <img src="images/sites/framalibre.png">
                             </a>
                             <% } %>
-                            <% if (software.users.length > 0) {%>
+                            <% if (software.usersCount > 0) {%>
                             <div class="btn btn-primary">
                                 <img class="img-fluid" src="images/user.webp">
-                                <p class="btn btn-danger"><%= software.users.length %></p>
+                                <p class="btn btn-danger"><%= software.usersCount %></p>
                             </div>
                             <%}%>
                         </div>
@@ -44,4 +44,34 @@
         </div>
 <% }); %>
     </div>
+    <nav aria-label="Page navigation example">
+        <ul class="pagination">
+            <% 
+            var max_pages = (nbDoc/8).toFixed(0);
+            if (page !== 1) {
+                %>
+            <li class="page-item">
+                <a class="page-link"  href="/?page=1">1</a>
+            </li>
+            <li class="page-item">
+                <a class="page-link" href="/?page=<%= page-1 %>" aria-label="Previous">
+                    <span aria-hidden="true">&lt;</span>
+                </a>
+            </li>
+            <% } %>
+            <li class="page-item active">
+                <a class="page-link"  href="/?page=<%= page %>"><%= page %></a>
+            </li>
+            <%if (page < max_pages) {%>
+            <li class="page-item">
+                <a class="page-link" href="/?page=<%= page+1 %>" aria-label="Next">
+                    <span aria-hidden="true">&gt;</span>
+                </a>
+            </li>
+            <li class="page-item">
+                <a class="page-link"  href="/?page=<%= max_pages %>"><%= max_pages %></a>
+            </li>
+            <% } %>
+        </ul>
+      </nav>
 <%- include("../partials/footer") %>
