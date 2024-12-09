@@ -1,77 +1,86 @@
 <%- include("../partials/header", { title : 'Libresoft' }) %>
-<div class="row row-cols-4 g-3 d-flex align-items-stretch">
-<% softwares.forEach(software => { %>
-        <div class="col d-flex mb-3 flex-grow-1 align-items-stretch">
-            <a href="<%= software.external_resources.website %>" class="text-decoration-none">
-                <div class="card shadow-sm p-3 d-flex flex-column h-100 flex-grow-1 align-items-stretch">
-                    <div class="card-body text-center d-flex flex-column justify-content-left align-items-center h-100">
-                        <img class="colored display-6 img-fluid mb-3" src="images/software/<%= software.id %>.png" onerror="this.onerror=null; this.src='images/software/default.png'">
-                        <h1 class="card-title"><%= software.name %></h1>
-                        <p class="ps-3 pt-2 text-center">
-                            <%- software.description %>
-                        </p>
-                        <div>
-                            <% if (software.url !== undefined) { %>
-                            <a href="<%= software.url%>" class="btn btn-light border-primary">
-                                <img src="images/sites/cdl.png">
-                            </a>
-                            <% } %>
-                            <% if (software.external_resources.wikipedia !== undefined) { %>
-                            <a class="btn btn-light border-primary" href="<%= software.external_resources.wikipedia.url%>">
-                                <img src="images/sites/wikipedia.png">
-                            </a>
-                            <% } %>
-                            <% if (software.external_resources.sill !== undefined) { %>
-                            <a class="btn btn-light border-primary" href="<%= software.external_resources.sill.url%>">
-                                <img src="images/sites/sill.png">
-                            </a>
-                            <% } %>
-                            <% if (software.external_resources.framalibre !== undefined) { %>
-                            <a class="btn btn-light border-primary" href="<%= software.external_resources.framalibre.url%>">
-                                <img src="images/sites/framalibre.png">
-                            </a>
-                            <% } %>
-                            <% if (software.usersCount > 0) {%>
-                            <div class="btn btn-primary">
-                                <img class="img-fluid" src="images/user.webp">
-                                <p class="btn btn-danger"><%= software.usersCount %></p>
+<div class="container-fluid bg-primary d-flex flex-row justify-content-between">
+    <h1 class="text-light"><%= 'Libresoft' %></h1>
+    <form class="d-flex" role="search" action="/" method="get">
+        <input type="hidden" name="page" value="<%- page %>">
+        <input class="form-control me-2" type="text" placeholder="Search" aria-label="Search" name="search">
+        <button class="btn btn-outline-light" type="submit">Search</button>
+    </form>            
+</div>
+<div class="container-fluid p-5 h-100">
+    <div class="row row-cols-4 g-3 d-flex align-items-stretch">
+    <% softwares.forEach(software => { %>
+            <div class="col d-flex mb-3 flex-grow-1 align-items-stretch">
+                <a href="<%= software.external_resources.website %>" class="text-decoration-none">
+                    <div class="card shadow-sm p-3 d-flex flex-column h-100 flex-grow-1 align-items-stretch">
+                        <div class="card-body text-center d-flex flex-column justify-content-left align-items-center h-100">
+                            <img class="colored display-6 img-fluid mb-3" src="images/software/<%= software.id %>.png" onerror="this.onerror=null; this.src='images/software/default.png'">
+                            <h1 class="card-title"><%= software.name %></h1>
+                            <p class="ps-3 pt-2 text-center">
+                                <%- software.description %>
+                            </p>
+                            <div>
+                                <% if (software.url !== undefined) { %>
+                                <a href="<%= software.url%>" class="btn btn-light border-primary">
+                                    <img src="images/sites/cdl.png">
+                                </a>
+                                <% } %>
+                                <% if (software.external_resources.wikipedia !== undefined) { %>
+                                <a class="btn btn-light border-primary" href="<%= software.external_resources.wikipedia.url%>">
+                                    <img src="images/sites/wikipedia.png">
+                                </a>
+                                <% } %>
+                                <% if (software.external_resources.sill !== undefined) { %>
+                                <a class="btn btn-light border-primary" href="<%= software.external_resources.sill.url%>">
+                                    <img src="images/sites/sill.png">
+                                </a>
+                                <% } %>
+                                <% if (software.external_resources.framalibre !== undefined) { %>
+                                <a class="btn btn-light border-primary" href="<%= software.external_resources.framalibre.url%>">
+                                    <img src="images/sites/framalibre.png">
+                                </a>
+                                <% } %>
+                                <% if (software.usersCount > 0) {%>
+                                <div class="btn btn-primary">
+                                    <img class="img-fluid" src="images/user.webp">
+                                    <p class="btn btn-danger"><%= software.usersCount %></p>
+                                </div>
+                                <%}%>
                             </div>
-                            <%}%>
                         </div>
                     </div>
-                </div>
-            </a>
+                </a>
+            </div>
+    <% }); %>
         </div>
-<% }); %>
-    </div>
-    <nav aria-label="Page navigation example">
-        <ul class="pagination">
-            <% 
-            var max_pages = (nbDoc/8).toFixed(0);
-            if (page !== 1) {
-                %>
-            <li class="page-item">
-                <a class="page-link"  href="/?page=1">1</a>
-            </li>
-            <li class="page-item">
-                <a class="page-link" href="/?page=<%= page-1 %>" aria-label="Previous">
-                    <span aria-hidden="true">&lt;</span>
-                </a>
-            </li>
-            <% } %>
-            <li class="page-item active">
-                <a class="page-link"  href="/?page=<%= page %>"><%= page %></a>
-            </li>
-            <%if (page < max_pages) {%>
-            <li class="page-item">
-                <a class="page-link" href="/?page=<%= page+1 %>" aria-label="Next">
-                    <span aria-hidden="true">&gt;</span>
-                </a>
-            </li>
-            <li class="page-item">
-                <a class="page-link"  href="/?page=<%= max_pages %>"><%= max_pages %></a>
-            </li>
-            <% } %>
-        </ul>
-      </nav>
+        <nav aria-label="Page navigation example">
+            <ul class="pagination">
+                <% 
+                var max_pages = (nbDoc/8).toFixed(0);
+                if (page !== 1) {
+                    %>
+                <li class="page-item">
+                    <a class="page-link"  href="/?page=1&search=<%- search %>">1</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="/?page=<%= page-1 %>&search=<%- search %>" aria-label="Previous">
+                        <span aria-hidden="true">&lt;</span>
+                    </a>
+                </li>
+                <% } %>
+                <li class="page-item active">
+                    <a class="page-link"  href="/?page=<%= page %>&search=<%- search %>"><%= page %></a>
+                </li>
+                <%if (page < max_pages) {%>
+                <li class="page-item">
+                    <a class="page-link" href="/?page=<%= page+1 %>&search=<%- search %>" aria-label="Next">
+                        <span aria-hidden="true">&gt;</span>
+                    </a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link"  href="/?page=<%= max_pages %>&search=<%- search %>"><%= max_pages %></a>
+                </li>
+                <% } %>
+            </ul>
+        </nav>
 <%- include("../partials/footer") %>

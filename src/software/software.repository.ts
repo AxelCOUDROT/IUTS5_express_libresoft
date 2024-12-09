@@ -1,10 +1,27 @@
+import { pipeline } from "stream";
 import { mongodb } from "../services/mongo";
 import { Software } from "./software";
                         
 class SoftwareRepository {
-    public async find(limit: number, page: number): Promise<any> {
+    public async find(limit: number, page: number, search: string): Promise<any> {
         const software = mongodb.collection<Software>('software');
-        const pipeline = [
+        let pipeline = [
+            {
+                $match: {
+                    $or: [
+                        {
+                            name: {
+                                $regex: new RegExp(search, "i")
+                            } 
+                        },
+                        {
+                            description: {
+                                $regex: new RegExp(search, "i")
+                            } 
+                        }
+                    ]
+                }
+            },
             {
                 $facet: {
                     nbDoc: [
