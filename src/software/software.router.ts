@@ -9,7 +9,7 @@ softwareRouter.get(
     '/', 
     express.urlencoded({ extended: true }),
     query('lang').optional().isInt({min: 1}),
-    query('search').optional().isString().isLength({min: 3}),
+    query('search').optional().isString(),
     expressAsyncHandler(softwareController.list)
 );
 

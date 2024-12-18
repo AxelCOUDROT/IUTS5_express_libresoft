@@ -5,7 +5,7 @@ import expressAsyncHandler from 'express-async-handler';
 export const usersRouter = express.Router();
 
 usersRouter.get(
-    '/:id',
+    '/:id?',
     expressAsyncHandler(usersController.list)
 );
 

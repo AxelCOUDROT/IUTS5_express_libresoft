@@ -7,6 +7,7 @@ class SoftwareController {
     public async list(req: Request, res: Response, next: NextFunction): Promise<void> {
         const result = validationResult(req);
         if (! result.isEmpty()) {
+            console.log(result.array)
             throw new Error("wrong page or search parameter");
         }
         
@@ -14,6 +15,7 @@ class SoftwareController {
         const search = req.query.search ? String(req.query.search) : '';
         const softwares = await softwareRepository.find(8,page, search)
         if (softwares[0].softwares.length === 0){
+            console.log(softwares)
             throw new Error('wrong page or search parameter');
         }
         const options = {softwares: softwares[0].softwares, nbDoc: softwares[0].nbDoc[0].count, page, search};

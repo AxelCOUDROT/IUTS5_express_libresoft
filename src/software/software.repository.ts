@@ -5,23 +5,8 @@ import { Software } from "./software";
 class SoftwareRepository {
     public async find(limit: number, page: number, search: string): Promise<any> {
         const software = mongodb.collection<Software>('software');
-        let pipeline = [
-            {
-                $match: {
-                    $or: [
-                        {
-                            name: {
-                                $regex: new RegExp(search, "i")
-                            } 
-                        },
-                        {
-                            description: {
-                                $regex: new RegExp(search, "i")
-                            } 
-                        }
-                    ]
-                }
-            },
+        let pipeline : any = [
+            
             {
                 $facet: {
                     nbDoc: [
@@ -51,6 +36,27 @@ class SoftwareRepository {
                 }
             }
         ];
+        if (search !== ''){
+            let temp = pipeline;
+            pipeline = [
+                {
+                    $match: {
+                        $or: [
+                            {
+                                name: {
+                                    $regex: new RegExp(search, "i")
+                                } 
+                            },
+                            {
+                                description: {
+                                    $regex: new RegExp(search, "i")
+                                } 
+                            }
+                        ]
+                    }
+                }
+            ].concat(temp)
+        }
         let softwares = software.aggregate<Software>(pipeline).toArray();
         
         let software_list = await softwares;
