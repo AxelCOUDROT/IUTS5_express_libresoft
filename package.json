@@ -5,7 +5,7 @@
   "scripts": {
     "start": "node --env-file=.env dist/index.js",
     "watch": "npx tsc-watch --onSuccess \"npm run start\"",
-    "reset-db": "npx prisma migrate reset"
+    "docker": "docker compose up"
   },
   "keywords": [],
   "author": "",
