@@ -16,7 +16,7 @@
     "@types/express": "^5.0.0",
     "@types/express-session": "^1.18.0",
     "@types/express-validator": "^2.20.33",
-    "@types/node": "^22.8.7",
+    "@types/node": "^22.10.2",
     "@typescript-eslint/eslint-plugin": "^8.12.2",
     "@typescript-eslint/parser": "^8.12.2",
     "eslint": "^8.57.0",
@@ -31,6 +31,7 @@
     "express-async-handler": "^1.2.0",
     "express-session": "^1.18.0",
     "express-validator": "^7.2.0",
+    "iovalkey": "^0.2.1",
     "mongodb": "^6.11.0"
   }
 }
