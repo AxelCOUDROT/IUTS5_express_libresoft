@@ -5,7 +5,8 @@
   "scripts": {
     "start": "node --env-file=.env dist/index.js",
     "watch": "npx tsc-watch --onSuccess \"npm run start\"",
-    "docker": "docker compose up"
+    "docker": "docker compose up",
+    "cli": "node --env-file=.env dist/cli.js"
   },
   "keywords": [],
   "author": "",
