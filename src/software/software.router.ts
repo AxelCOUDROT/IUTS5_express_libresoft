@@ -13,3 +13,17 @@ softwareRouter.get(
     expressAsyncHandler(softwareController.list)
 );
 
+softwareRouter.get(
+    '/edit/:id', 
+    express.urlencoded({ extended: true }),
+    expressAsyncHandler(softwareController.edit)
+);
+
+softwareRouter.post(
+    '/edit/:id', 
+    express.urlencoded({ extended: true }),
+    expressAsyncHandler(softwareController.save_edit)
+);
+
+
+

@@ -21,6 +21,16 @@ class SoftwareController {
         const options = {softwares: softwares[0].softwares, nbDoc: softwares[0].nbDoc[0].count, page, search};
         res.render('software/software_list', options);
     }
+
+    public async edit(req: Request, res: Response, next: NextFunction): Promise<void> {
+        const software = await softwareRepository.findById(Number(req.params['id']))
+        res.render('software/software_edit', {software});
+    }
+
+    public async save_edit(req: Request, res: Response, next: NextFunction): Promise<void> {
+        await softwareRepository.update(Number(req.params['id']), req.body);
+        res.redirect('/');
+    }
 }
 
 export const softwareController = new SoftwareController();

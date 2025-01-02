@@ -1,0 +1,41 @@
+<%- include("../partials/header", { title : 'Libresoft' }) %>
+<div class="container-fluid bg-primary d-flex flex-row justify-content-between align-items-center">
+    <div class="d-flex flex-row justify-content-start align-items-center gap-5">
+        <a class="text-light text-decoration-none fs-1 pe-2" href="/"><span aria-hidden="true">&larr;</span></a>
+        <h1 class="text-light">Édition de <%- software.name %></h1>
+        <h2><a class="text-light text-decoration-none" href="/users"><%= 'Users' %></a></h2>
+    </div>
+    <form class="d-flex flex-grow-0" role="search" action="/" method="get">
+        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" name="search">
+        <button class="btn btn-outline-light" type="submit">Search</button>
+    </form>            
+</div>
+<div class="p-3 d-flex h-100 w-100 flex-grow-1 align-items-stretch">          
+    <form class="d-flex flex-column flex-grow-1" action="/edit/<%= software.id %>" method="post">
+        <div class="form-floating d-flex align-items-stretch mb-3">
+            <textarea name="description" class="form-control border border-dark-subtle" placeholder="Description" id="software_description" required style="height : 10em"><%- software.description %></textarea>
+            <label for="software_description">Description</label>
+        </div>
+        <div class="form-floating d-flex align-items-stretch mb-3">
+            <input type="url" name="website" class="form-control border border-dark-subtle" id="software_website" required value="<%- software.external_resources.website %>">
+            <label for="software_website">Website</label>
+        </div>
+        <div class="form-floating d-flex align-items-stretch mb-3">
+            <input type="url" name="wikipedia" class="form-control border border-dark-subtle" id="software_wikipedia" <% if (software.external_resources.wikipedia){ %>value=" <%= software.external_resources.wikipedia.url %>" <%}%>>
+            <label for="software_wikipedia">Wikipedia link</label>
+        </div>
+        <div class="form-floating d-flex align-items-stretch mb-3">
+            <input type="url" name="sill" class="form-control border border-dark-subtle" id="software_sill" <% if (software.external_resources.sill){ %>value=" <%= software.external_resources.sill.url %>" <%}%>>
+            <label for="software_sill">Sill link</label>
+        </div>
+        <div class="form-floating d-flex align-items-stretch mb-3">
+            <input type="url" name="framalibre" class="form-control border border-dark-subtle" id="software_framalibre" <% if (software.external_resources.framalibre){ %>value=" <%= software.external_resources.framalibre.url %>" <%}%>>
+            <label for="software_framalibre">Framalibre link</label>
+        </div>
+        <div class="d-flex align-items-stretch justify-content-end mb-3 gap-2">
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a class="btn btn-danger" href="/">Cancel</a>
+        </div>
+    </form>
+</div>
+<%- include("../partials/footer") %>
