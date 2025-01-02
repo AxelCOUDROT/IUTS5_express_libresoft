@@ -1,7 +1,6 @@
-import { BSONType, MongoServerError } from "mongodb";
+import { MongoServerError } from "mongodb";
 import { mongodb } from "../services/mongo";
 import { Software } from "./software";
-import { describe } from "node:test";
 
 export const softwareCollection = mongodb.collection<Software>('software');
 
@@ -103,7 +102,7 @@ export class SoftwareSchema {
     };
 
     static async showInvalidDocuments(): Promise<void> {
-        console.log((await softwareCollection.find({$nor : [ SoftwareSchema.schema ]}).toArray()).map((s) => [s.name, s.id]));
+        console.log((await softwareCollection.find({$nor : [ SoftwareSchema.schema ]}).toArray()).map((s) => [s.name, s.id, s._id, s.description, s.external_resources, s.url, s.users]));
     }
 
     static async applyToCollection(): Promise<void> {

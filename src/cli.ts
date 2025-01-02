@@ -1,3 +1,4 @@
+import { ContributorSchema, seedContributors } from "./auth/auth.collection";
 import { SoftwareSchema } from "./software/software.collection";
 
 let cmd = 'show-invalid-documents';
@@ -9,7 +10,7 @@ let promise = null;
 
 switch (cmd) {
     default:
-        promise = SoftwareSchema.showInvalidDocuments();
+        promise = SoftwareSchema.showInvalidDocuments().then(ContributorSchema.showInvalidDocuments);
         break;
     case 'apply-software-schema':
         promise = SoftwareSchema.applyToCollection().then(SoftwareSchema.dumpFromCollection);
@@ -18,13 +19,20 @@ switch (cmd) {
         promise = SoftwareSchema.insertTestDocument({
             name: 'Libresoft',
             url: 'http://localhost:7000',
-            id: 0,
+            id: 1,
             description: "TP MR514",
             external_resources: {
                 website: 'http://localhost:7000',
             },
             users: []
         });
+        break;
+    case 'apply-contributor-schema':
+        promise = ContributorSchema.applyToCollection().then(ContributorSchema.dumpFromCollection);
+        break;
+    
+    case 'seed-contributors':
+        promise = seedContributors();
         break;
 }
 
