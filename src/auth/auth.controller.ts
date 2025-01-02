@@ -13,6 +13,7 @@ class AuthController {
             throw Error('Unkown contributor')
         }
         if (!compareSync(req.body.password, contributor.hashedPassword)){
+            console.log('Password : ', contributor.hashedPassword)
             throw Error('Wrong credentials');
         }
         req.session.regenerate(function(err) {
@@ -20,7 +21,6 @@ class AuthController {
                 throw Error('Session is not able to regenerate : '+err.message)
             }
             req.session.contributor = contributor;
-            console.log(req.session.contributor);
             res.redirect('/');
         });
     }

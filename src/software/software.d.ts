@@ -1,3 +1,5 @@
+import { ObjectId } from "mongodb";
+
 export interface Software {
     id: number;
     name: string;
@@ -5,6 +7,8 @@ export interface Software {
     description: string;
     url: string;
     users: SoftwareUser[];
+    lastModified?: Date;
+    lastContributorId?: ObjectId;
 }
 
 enum Type {

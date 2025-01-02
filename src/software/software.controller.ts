@@ -14,6 +14,7 @@ class SoftwareController {
         const page = req.query.page ? Number(req.query.page) : 1;
         const search = req.query.search ? String(req.query.search) : '';
         const softwares = await softwareRepository.find(8,page, search)
+        console.log(softwares[0])
         if (softwares[0].softwares.length === 0){
             console.log(softwares)
             throw new Error('wrong page or search parameter');
@@ -28,7 +29,9 @@ class SoftwareController {
     }
 
     public async save_edit(req: Request, res: Response, next: NextFunction): Promise<void> {
-        await softwareRepository.update(Number(req.params['id']), req.body);
+        if (req.session.contributor){
+            await softwareRepository.update(Number(req.params['id']), req.body, req.session.contributor);
+        }
         res.redirect('/');
     }
 }

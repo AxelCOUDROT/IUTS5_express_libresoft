@@ -1,4 +1,4 @@
-<%- include("../partials/header", { title : 'Édition de ${software.name}' }) %>
+<%- include("../partials/header", { title : `Édition de ${software.name}` }) %>
     <form class="d-flex flex-column flex-grow-1" action="/edit/<%= software.id %>" method="post">
         <div class="form-floating d-flex align-items-stretch mb-3">
             <textarea name="description" class="form-control border border-dark-subtle" id="software_description" required style="height : 10em"><%- software.description %></textarea>

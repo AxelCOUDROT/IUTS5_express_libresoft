@@ -10,6 +10,6 @@ export function isConnected(req: Request, res: Response, next: NextFunction): vo
         next();
     }
     else{
-        res.redirect('/auth');
+        res.redirect('/login');
     }
 }
